@@ -126,6 +126,8 @@ def make_mock_v1_handler():
                             "displayName": "Pro",
                             "billingType": "subscription",
                             "priceEurCents": 8900,
+                            "annualPriceEurCents": 89000,
+                            "annualDiscountPercent": 16.7,
                             "includedCredits": 100000,
                             "apiConcurrency": 25,
                             "dailyZeroCreditFailureCap": 4000,

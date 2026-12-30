@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "langchain-unsouped"
-version = "0.1.0"
+version = "0.1.1"
 description = "Standalone LangChain document loader and tools for Unsouped — European web data and Markdown API for AI."
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -22,7 +22,7 @@ classifiers = [
   "Programming Language :: Python :: 3.13",
 ]
 dependencies = [
-  "unsouped>=0.1.0",
+  "unsouped>=0.1.1",
   "pydantic>=2.7.0",
 ]
 

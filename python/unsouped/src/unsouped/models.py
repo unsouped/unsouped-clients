@@ -536,7 +536,8 @@ class PlanPricingSpec(_ResponseModel):
     display_name: str
     billing_type: str
     price_eur_cents: int | None = None
-    annual_discount_percent: int | None = None
+    annual_price_eur_cents: int | None = None
+    annual_discount_percent: float | None = None
     included_credits: int | None = None
     api_concurrency: int | None = None
     daily_zero_credit_failure_cap: int | None = None

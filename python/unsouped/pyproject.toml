@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "unsouped"
-version = "0.1.0"
+version = "0.1.1"
 description = "Official Python SDK (sync & async) for the Unsouped v1 API — European web data and Markdown API for AI. Pay only for usable pages."
 readme = "README.md"
 license = { file = "LICENSE" }

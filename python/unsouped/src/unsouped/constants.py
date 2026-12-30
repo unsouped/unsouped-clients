@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-SDK_VERSION = "0.1.0"
+SDK_VERSION = "0.1.1"
 DEFAULT_BASE_URL = "https://api.unsouped.com"
 MAX_PARSE_BYTES = 25 * 1024 * 1024
 
