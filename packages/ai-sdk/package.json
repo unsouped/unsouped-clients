@@ -1,0 +1,72 @@
+{
+  "name": "@unsouped/ai-sdk",
+  "version": "0.1.0",
+  "description": "Official Vercel AI SDK tools for Unsouped — European web data, Markdown/JSON extraction, search, map, parse, and estimate.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "homepage": "https://unsouped.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/unsouped/unsouped-clients.git",
+    "directory": "packages/ai-sdk"
+  },
+  "bugs": {
+    "url": "https://github.com/unsouped/unsouped-clients/issues"
+  },
+  "keywords": [
+    "unsouped",
+    "vercel-ai-sdk",
+    "ai-sdk",
+    "ai-tools",
+    "web-scraping",
+    "web-search",
+    "markdown",
+    "eu",
+    "zdr"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "dependencies": {
+    "@unsouped/sdk": "workspace:^",
+    "zod": "^3.24.2"
+  },
+  "peerDependencies": {
+    "ai": ">=4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "ai": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "clean": "rm -rf dist"
+  }
+}

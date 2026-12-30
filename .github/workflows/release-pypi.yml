@@ -1,0 +1,115 @@
+name: Release PyPI packages
+
+on:
+  push:
+    tags:
+      - "py-v*"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Build wheels without uploading to PyPI"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  build-wheels:
+    name: Build Python distributions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify tag matches Python package versions
+        if: startsWith(github.ref, 'refs/tags/py-v')
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#py-v}"
+          uv run --python 3.12 python -c "
+          import sys, tomllib
+          tag_ver = '${TAG_VERSION}'
+          for path in [
+              'python/unsouped/pyproject.toml',
+              'python/langchain-unsouped/pyproject.toml',
+              'python/llama-index-unsouped/pyproject.toml',
+          ]:
+              with open(path, 'rb') as fh:
+                  ver = tomllib.load(fh)['project']['version']
+              if ver != tag_ver:
+                  print(f'Tag {tag_ver} != {path} ({ver})', file=sys.stderr)
+                  sys.exit(1)
+          "
+
+      - name: Run Python test suites
+        run: |
+          uv run --with-editable ./python/unsouped --with pytest --with pytest-asyncio pytest python/unsouped/tests
+          uv run --with-editable ./python/unsouped --with-editable ./python/langchain-unsouped --with pytest --with pytest-asyncio pytest python/langchain-unsouped/tests
+          uv run --with-editable ./python/unsouped --with-editable ./python/llama-index-unsouped --with pytest --with pytest-asyncio pytest python/llama-index-unsouped/tests
+
+      - name: Build sdist and wheels with uv build
+        run: |
+          mkdir -p dist-pypi
+          uv build python/unsouped --out-dir dist-pypi/unsouped
+          uv build python/langchain-unsouped --out-dir dist-pypi/langchain-unsouped
+          uv build python/llama-index-unsouped --out-dir dist-pypi/llama-index-unsouped
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: python-dists
+          path: dist-pypi/
+
+  publish-unsouped:
+    name: Publish unsouped to PyPI (OIDC Trusted Publishing)
+    needs: build-wheels
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+    runs-on: ubuntu-latest
+    environment: pypi-unsouped
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: python-dists
+          path: dist-pypi/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist-pypi/unsouped
+
+  publish-langchain-unsouped:
+    name: Publish langchain-unsouped to PyPI (OIDC Trusted Publishing)
+    needs: publish-unsouped
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+    runs-on: ubuntu-latest
+    environment: pypi-langchain-unsouped
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: python-dists
+          path: dist-pypi/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist-pypi/langchain-unsouped
+
+  publish-llama-index-unsouped:
+    name: Publish llama-index-unsouped to PyPI (OIDC Trusted Publishing)
+    needs: publish-unsouped
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+    runs-on: ubuntu-latest
+    environment: pypi-llama-index-unsouped
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: python-dists
+          path: dist-pypi/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist-pypi/llama-index-unsouped

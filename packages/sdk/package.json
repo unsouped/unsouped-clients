@@ -1,0 +1,61 @@
+{
+  "name": "@unsouped/sdk",
+  "version": "0.1.0",
+  "description": "Official zero-dependency TypeScript/JavaScript SDK for the Unsouped v1 API — European web data and Markdown API for AI. Pay only for usable pages.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "homepage": "https://unsouped.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/unsouped/unsouped-clients.git",
+    "directory": "packages/sdk"
+  },
+  "bugs": {
+    "url": "https://github.com/unsouped/unsouped-clients/issues"
+  },
+  "keywords": [
+    "unsouped",
+    "web-scraping",
+    "web-data",
+    "markdown",
+    "crawl",
+    "search",
+    "pdf-parser",
+    "eu",
+    "gdpr",
+    "zdr"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "clean": "rm -rf dist"
+  }
+}

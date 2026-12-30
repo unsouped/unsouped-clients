@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.unsouped/mcp",
+  "title": "Unsouped — Web data & Markdown API for AI",
+  "description": "EU web data, clean Markdown extraction, PDF parsing, search & crawling for AI. 0 cr on blocks.",
+  "version": "0.1.0",
+  "websiteUrl": "https://unsouped.com",
+  "repository": {
+    "url": "https://github.com/unsouped/unsouped-clients",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.unsouped.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer OAuth 2.1 access token (CIMD/DCR via /.well-known/oauth-protected-resource) or Unsouped API key (usp_live_* or usp_test_*). Authentication is required; free accounts include 1,000 lifetime credits.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

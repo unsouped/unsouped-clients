@@ -1,0 +1,31 @@
+{
+  "mcpServers": {
+    "unsouped": {
+      "type": "streamable-http",
+      "url": "https://mcp.unsouped.com/mcp",
+      "description": "Unsouped Hosted Remote MCP Server — European web data and Markdown API for AI. Supports OAuth 2.1 browser sign-in (CIMD & DCR) or Bearer API Key via UNSOUPED_API_KEY.",
+      "auth": {
+        "modes": [
+          {
+            "type": "oauth2",
+            "label": "OAuth 2.1 (1-Click Sign-In, PKCE S256, CIMD + DCR)",
+            "resourceMetadataUrl": "https://mcp.unsouped.com/.well-known/oauth-protected-resource",
+            "authorizationServerMetadataUrl": "https://api.unsouped.com/.well-known/oauth-authorization-server",
+            "scopes": [
+              "scrape:read",
+              "search:read",
+              "parse:read",
+              "crawl:write"
+            ]
+          },
+          {
+            "type": "bearer",
+            "label": "API Key (Headless / CI)",
+            "header": "Authorization",
+            "valueTemplate": "Bearer ${UNSOUPED_API_KEY}"
+          }
+        ]
+      }
+    }
+  }
+}

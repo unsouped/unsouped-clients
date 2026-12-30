@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llama-index-unsouped"
+version = "0.1.0"
+description = "Standalone LlamaIndex reader and tool spec for Unsouped — European web data and Markdown API for AI."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [{ name = "Unsouped Contributors" }]
+keywords = ["unsouped", "llama-index", "llamaindex", "reader", "tools", "rag", "eu", "zdr"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+  "unsouped>=0.1.0",
+  "pydantic>=2.7.0",
+]
+
+[project.optional-dependencies]
+llama-index = ["llama-index-core>=0.11.0"]
+
+[project.urls]
+Homepage = "https://unsouped.com"
+Repository = "https://github.com/unsouped/unsouped-clients"
+Issues = "https://github.com/unsouped/unsouped-clients/issues"
+
+[tool.llamahub]
+contains_example = false
+import_path = "llama_index_unsouped"
+
+[tool.llamahub.class_authors]
+UnsoupedReader = "unsouped"
+UnsoupedToolSpec = "unsouped"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/llama_index_unsouped"]
+
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"

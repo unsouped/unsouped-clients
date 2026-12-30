@@ -1,0 +1,59 @@
+{
+  "name": "unsouped",
+  "version": "0.1.0",
+  "description": "Official agent-friendly CLI for Unsouped — European web data, Markdown extraction, crawling, document parsing, and OAuth 2.1 login.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://unsouped.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/unsouped/unsouped-clients.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/unsouped/unsouped-clients/issues"
+  },
+  "keywords": [
+    "unsouped",
+    "cli",
+    "web-scraping",
+    "web-data",
+    "markdown",
+    "crawl",
+    "pdf",
+    "eu",
+    "zdr"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "unsouped": "./dist/bin.js",
+    "usp": "./dist/bin.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "dependencies": {
+    "@unsouped/sdk": "workspace:^"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "clean": "rm -rf dist"
+  }
+}

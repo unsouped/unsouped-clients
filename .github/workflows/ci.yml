@@ -1,0 +1,104 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  typescript:
+    name: TypeScript (SDK, CLI, AI SDK, LangChain)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.12.3
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build all packages
+        run: pnpm build
+
+      - name: Typecheck all packages
+        run: pnpm typecheck
+
+      - name: Run Vitest suite
+        run: pnpm test
+
+      - name: Verify npm pack manifests (dry-run)
+        run: |
+          for pkg in packages/sdk packages/cli packages/ai-sdk packages/langchain-ts; do
+            echo "Checking $pkg..."
+            (cd "$pkg" && npm pack --dry-run)
+          done
+
+  python:
+    name: Python (unsouped, langchain-unsouped, llama-index-unsouped)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Test python/unsouped
+        run: |
+          uv run --python ${{ matrix.python-version }} \
+            --with-editable ./python/unsouped \
+            --with pytest \
+            --with pytest-asyncio \
+            pytest python/unsouped/tests
+
+      - name: Test python/langchain-unsouped (standalone & with langchain-core)
+        run: |
+          uv run --python ${{ matrix.python-version }} \
+            --with-editable ./python/unsouped \
+            --with-editable ./python/langchain-unsouped \
+            --with pytest \
+            --with pytest-asyncio \
+            pytest python/langchain-unsouped/tests
+          uv run --python ${{ matrix.python-version }} \
+            --with-editable ./python/unsouped \
+            --with-editable ./python/langchain-unsouped \
+            --with langchain-core \
+            --with pytest \
+            --with pytest-asyncio \
+            pytest python/langchain-unsouped/tests
+
+      - name: Test python/llama-index-unsouped (standalone & with llama-index-core)
+        run: |
+          uv run --python ${{ matrix.python-version }} \
+            --with-editable ./python/unsouped \
+            --with-editable ./python/llama-index-unsouped \
+            --with pytest \
+            --with pytest-asyncio \
+            pytest python/llama-index-unsouped/tests
+          uv run --python ${{ matrix.python-version }} \
+            --with-editable ./python/unsouped \
+            --with-editable ./python/llama-index-unsouped \
+            --with llama-index-core \
+            --with pytest \
+            --with pytest-asyncio \
+            pytest python/llama-index-unsouped/tests
+
+      - name: Build Python sdist and wheels
+        run: |
+          uv build python/unsouped
+          uv build python/langchain-unsouped
+          uv build python/llama-index-unsouped

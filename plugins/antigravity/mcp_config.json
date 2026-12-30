@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "unsouped": {
+      "serverUrl": "https://mcp.unsouped.com/mcp/oauth",
+      "timeoutSeconds": 300
+    }
+  }
+}

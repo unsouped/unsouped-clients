@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "unsouped"
+version = "0.1.0"
+description = "Official Python SDK (sync & async) for the Unsouped v1 API — European web data and Markdown API for AI. Pay only for usable pages."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [{ name = "Unsouped Contributors" }]
+keywords = [
+  "unsouped",
+  "web-scraping",
+  "web-data",
+  "markdown",
+  "crawl",
+  "search",
+  "pdf",
+  "eu",
+  "gdpr",
+  "zdr",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Typing :: Typed",
+]
+dependencies = [
+  "httpx>=0.27.0",
+  "pydantic>=2.7.0",
+]
+
+[project.urls]
+Homepage = "https://unsouped.com"
+Repository = "https://github.com/unsouped/unsouped-clients"
+Issues = "https://github.com/unsouped/unsouped-clients/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/unsouped"]
+
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"

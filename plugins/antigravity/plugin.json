@@ -1,0 +1,18 @@
+{
+  "name": "unsouped",
+  "displayName": "Unsouped",
+  "version": "0.1.0",
+  "description": "European web data, clean Markdown extraction, parallel batch scraping, site crawling, remote document parsing, and web search via Unsouped MCP. Hosted in Europe with GDPR coverage — pay only for usable pages.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Unsouped",
+    "url": "https://unsouped.com"
+  },
+  "homepage": "https://unsouped.com",
+  "repository": "https://github.com/unsouped/unsouped-clients",
+  "suggestedPrompts": [
+    "Scrape this pricing page with JS rendering enabled and summarize the plans and limits",
+    "Search for the latest official documentation on this topic and batch-scrape the top 5 sources",
+    "Map this site, estimate scrape cost, and extract the main API reference pages as clean Markdown"
+  ]
+}

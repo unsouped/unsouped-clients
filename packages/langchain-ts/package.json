@@ -1,0 +1,70 @@
+{
+  "name": "@unsouped/langchain",
+  "version": "0.1.0",
+  "description": "Standalone TypeScript LangChain document loader and tools for Unsouped — European web data and Markdown API for AI.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "homepage": "https://unsouped.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/unsouped/unsouped-clients.git",
+    "directory": "packages/langchain-ts"
+  },
+  "bugs": {
+    "url": "https://github.com/unsouped/unsouped-clients/issues"
+  },
+  "keywords": [
+    "unsouped",
+    "langchain",
+    "document-loader",
+    "rag",
+    "web-scraping",
+    "eu",
+    "zdr"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "dependencies": {
+    "@unsouped/sdk": "workspace:^",
+    "zod": "^3.24.2"
+  },
+  "peerDependencies": {
+    "@langchain/core": ">=0.3.0"
+  },
+  "peerDependenciesMeta": {
+    "@langchain/core": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "clean": "rm -rf dist"
+  }
+}
