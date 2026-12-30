@@ -1,6 +1,6 @@
 {
   "name": "unsouped",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Official agent-friendly CLI for Unsouped — European web data, Markdown extraction, crawling, document parsing, and OAuth 2.1 login.",
   "license": "MIT",
   "type": "module",

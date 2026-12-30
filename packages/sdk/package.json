@@ -1,6 +1,6 @@
 {
   "name": "@unsouped/sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Official zero-dependency TypeScript/JavaScript SDK for the Unsouped v1 API — European web data and Markdown API for AI. Pay only for usable pages.",
   "license": "MIT",
   "type": "module",

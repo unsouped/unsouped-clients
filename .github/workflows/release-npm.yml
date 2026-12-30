@@ -29,9 +29,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-          registry-url: "https://registry.npmjs.org"
-          cache: pnpm
+          node-version: "24"
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -54,17 +52,31 @@ jobs:
           pnpm typecheck
           pnpm test
 
-      - name: Publish packages with npm provenance
+      - name: Publish packages via npm OIDC Trusted Publishing
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
         run: |
-          if [ "$DRY_RUN" != "true" ] && [ -z "${NODE_AUTH_TOKEN:-}" ]; then
-            echo "::error::NPM_TOKEN secret is required for live npm publish"
-            exit 1
-          fi
-          FLAGS="--provenance --access public --no-git-checks"
+          echo "Using Node $(node --version) and npm $(npm --version)"
+          PACK_DIR="$(mktemp -d)"
+          trap 'rm -rf "$PACK_DIR"' EXIT
+
+          FLAGS="--provenance --access public"
           if [ "$DRY_RUN" = "true" ]; then
             FLAGS="$FLAGS --dry-run"
           fi
-          pnpm -r publish $FLAGS
+
+          for pkg in packages/sdk packages/ai-sdk packages/cli packages/langchain-ts; do
+            PKG_NAME="$(node -p "require('./${pkg}/package.json').name")"
+            PKG_VERSION="$(node -p "require('./${pkg}/package.json').version")"
+            if [ "$DRY_RUN" != "true" ] && npm view "${PKG_NAME}@${PKG_VERSION}" version >/dev/null 2>&1; then
+              echo "Skipping ${PKG_NAME}@${PKG_VERSION} (already published)"
+              continue
+            fi
+
+            PKG_PACK_DIR="$PACK_DIR/$(basename "$pkg")"
+            mkdir -p "$PKG_PACK_DIR"
+            pnpm --dir "$pkg" pack --pack-destination "$PKG_PACK_DIR"
+            TGZ="$(find "$PKG_PACK_DIR" -maxdepth 1 -name '*.tgz' | head -n 1)"
+            echo "Publishing ${PKG_NAME}@${PKG_VERSION} from ${TGZ}"
+            npm publish "$TGZ" $FLAGS
+          done

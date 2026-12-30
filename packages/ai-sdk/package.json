@@ -1,6 +1,6 @@
 {
   "name": "@unsouped/ai-sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Official Vercel AI SDK tools for Unsouped — European web data, Markdown/JSON extraction, search, map, parse, and estimate.",
   "license": "MIT",
   "type": "module",
